@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+<script>
+document.cookie = "user_id=test-user-123"
+
+const sse = new EventSource("http://localhost:8000/listen/", {
+  withCredentials: true
+})
+
+sse.onmessage = (event) => console.log("received:", JSON.parse(event.data))
+sse.onerror = (e) => console.log("error:", e)
+</script>
+
+</body>
+</html>
